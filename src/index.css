@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  color-scheme: dark;
+  --c-bg: #0d0d0e;
+  --c-surface: #17181a;
+  --c-raised: #232528;
+  --c-line: #303338;
+  --c-text: #f6f6f4;
+  --c-muted: #a3a7ae;
+  --c-accent: #f0452b;
+  --c-on-accent: #140402;
+  --c-boxing: #f0452b;
+  --c-strength: #4c8df0;
+  --c-conditioning: #c98500;
+  --c-recovery: #1fa08a;
+  --c-other: #80858d;
+  --c-good: #4fc3a1;
+  --c-bad: #ff8a75;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: #f1f2f3;
+  --c-surface: #ffffff;
+  --c-raised: #e6e8ea;
+  --c-line: #cfd3d8;
+  --c-text: #131416;
+  --c-muted: #565b63;
+  --c-accent: #f0452b;
+  --c-on-accent: #140402;
+  --c-boxing: #d9361c;
+  --c-strength: #2a6fd6;
+  --c-conditioning: #b07400;
+  --c-recovery: #008a6e;
+  --c-other: #71767e;
+  --c-good: #00705a;
+  --c-bad: #b3260f;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-boxing: var(--c-boxing);
+  --color-strength: var(--c-strength);
+  --color-conditioning: var(--c-conditioning);
+  --color-recovery: var(--c-recovery);
+  --color-other: var(--c-other);
+  --color-good: var(--c-good);
+  --color-bad: var(--c-bad);
+}
+
+@layer base {
+  html {
+    background: var(--c-bg);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-text);
+    outline-offset: 2px;
+  }
+  /* 16px or more keeps iOS from zooming into fields. */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The one loud voice: extra-wide Archivo, like a name on a fight card. */
+  .wide {
+    font-stretch: 122%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+  }
+  .field {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    background: var(--c-raised);
+    color: var(--c-text);
+    padding: 0.625rem 0.875rem;
+    border: 1px solid transparent;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--c-text);
+  }
+  .field::placeholder {
+    color: var(--c-muted);
+  }
+}
+
+dialog.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 88dvh;
+  border-radius: 20px 20px 0 0;
+  background: var(--c-surface);
+  color: var(--c-text);
+  padding: 0;
+  overflow: hidden;
+}
+dialog.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog.sheet::backdrop {
+  background: rgb(0 0 0 / 0.66);
+}
+@media (min-width: 640px) {
+  dialog.sheet {
+    margin: auto;
+    border-radius: 20px;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+.pop {
+  animation: pop 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
